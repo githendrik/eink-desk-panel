@@ -339,16 +339,18 @@ void draw_layout_42() {
     int iconX = L + 4 + tw + 22;
     s42_icon(iconX, tempBase - 25 - 24, 48, wx.now.code, wx.now.isDay);
 
-    // Tomorrow, to the right of the icon.
+    // Tomorrow, right-aligned to the margin (the icon may push the left
+    // edge no further than just past the current-weather icon).
     const int mx = iconX + 64;
     if (wx.dayCount > 1) {
       const WxDay& d = wx.days[1];
       snprintf(buf, sizeof(buf), "Morgen: %d\u00b0/%d\u00b0", d.tmin, d.tmax);
-      s42_text(mx, 220, buf, 16);
-      s42_icon(mx, 242, 24, d.code, true);
+      s42_textRight(R, 220, buf, 16);
       snprintf(buf, sizeof(buf), "%s", wmoTextDe(d.code));
       s42_fit(buf, R - (mx + 30), 16);
-      s42_text(mx + 30, 246, buf, 16);
+      int lineX = R - 30 - EPD_GetUTF8TextWidth(buf, 16);
+      s42_icon(lineX, 242, 24, d.code, true);
+      s42_text(lineX + 30, 246, buf, 16);
     }
 
     // Detail row: today's range, wind, rain.
