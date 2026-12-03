@@ -1,5 +1,7 @@
 .venv/
 sim42
-sim42.pgm
+sim579
+*.o
+*.pgm
 sim42_text.txt
-sim42_preview.png
+*_preview.png

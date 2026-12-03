@@ -27,6 +27,10 @@ extern uint16_t EPD_OOBLastY;
 
 void Paint_NewImage(uint8_t *image, uint16_t Width, uint16_t Height, uint16_t Rotate, uint16_t Color);        //创建画布控制显示方向
 void Paint_SetPixel(uint16_t Xpoint, uint16_t Ypoint, uint16_t Color);
+// Exact sizes for EPD_ShowStringUTF8 / EPD_GetUTF8TextWidth that select fonts
+// outside the normal size ranges (baseline at y + size, like all sizes).
+#define EPD_FONT_HELV12      20   // helvR12_tf
+#define EPD_FONT_LOGISOSO46  55   // logisoso46_tf
 void EPD_InitUTF8Fonts(uint16_t width, uint16_t height);  // Initialize UTF-8 font support
 void EPD_Full(uint8_t Color);
 void EPD_DrawLine(uint16_t Xstart, uint16_t Ystart, uint16_t Xend, uint16_t Yend, uint16_t Color);

@@ -3,6 +3,7 @@
 #include "EPD_font.h"
 #include <Adafruit_GFX.h>
 #include <U8g2_for_Adafruit_GFX.h>
+#include "EPD_utf8_fonts.h"
 
 PAINT Paint;
 
@@ -575,27 +576,8 @@ void EPD_ShowStringUTF8(uint16_t x, uint16_t y, const char *chr, uint16_t size1,
     EPD_InitUTF8Fonts(Paint.Width, Paint.Height);
   }
   
-  // Set font based on size - using pixel/sans-serif fonts with Latin-1 support
-  if (size1 <= 8) {
-    u8g2_fonts->setFont(u8g2_font_6x10_tf);  // 6x10 pixel font with Latin-1
-  } else if (size1 <= 12) {
-    u8g2_fonts->setFont(u8g2_font_7x13_tf);  // 7x13 pixel font with Latin-1
-  } else if (size1 <= 16) {
-    u8g2_fonts->setFont(u8g2_font_9x15_tf);  // 9x15 pixel font with Latin-1
-  } else if (size1 <= 24) {
-    u8g2_fonts->setFont(u8g2_font_helvR14_tf); // 14pt Helvetica with Latin-1
-  } else if (size1 <= 48) {
-    u8g2_fonts->setFont(u8g2_font_helvR18_tf); // 18pt Helvetica with Latin-1
-  } else if (size1 <= 62) {
-    u8g2_fonts->setFont(u8g2_font_logisoso50_tf); // 50px Logisoso
-  } else if (size1 <= 78) {
-    u8g2_fonts->setFont(u8g2_font_logisoso62_tn); // 62px Logisoso (numbers only)
-  } else if (size1 <= 92) {
-    u8g2_fonts->setFont(u8g2_font_logisoso78_tn); // 78px Logisoso (numbers only)
-  } else {
-    u8g2_fonts->setFont(u8g2_font_logisoso92_tn); // 92px Logisoso (numbers only)
-  }
-  
+  EPD_SelectUTF8Font(u8g2_fonts, size1);
+
   // Set foreground and background colors
   u8g2_fonts->setForegroundColor(color == BLACK ? 1 : 0);
   u8g2_fonts->setBackgroundColor(color == BLACK ? 0 : 1);
@@ -618,27 +600,7 @@ int EPD_GetUTF8TextWidth(const char *chr, uint16_t size1)
     EPD_InitUTF8Fonts(Paint.Width, Paint.Height);
   }
   
-  // Set font based on size
-  if (size1 <= 8) {
-    u8g2_fonts->setFont(u8g2_font_6x10_tf);
-  } else if (size1 <= 12) {
-    u8g2_fonts->setFont(u8g2_font_7x13_tf);
-  } else if (size1 <= 16) {
-    u8g2_fonts->setFont(u8g2_font_9x15_tf);
-  } else if (size1 <= 24) {
-    u8g2_fonts->setFont(u8g2_font_helvR14_tf);
-  } else if (size1 <= 48) {
-    u8g2_fonts->setFont(u8g2_font_helvR18_tf);
-  } else if (size1 <= 62) {
-    u8g2_fonts->setFont(u8g2_font_logisoso50_tf);
-  } else if (size1 <= 78) {
-    u8g2_fonts->setFont(u8g2_font_logisoso62_tn);
-  } else if (size1 <= 92) {
-    u8g2_fonts->setFont(u8g2_font_logisoso78_tn);
-  } else {
-    u8g2_fonts->setFont(u8g2_font_logisoso92_tn);
-  }
-  
+  EPD_SelectUTF8Font(u8g2_fonts, size1);
   return u8g2_fonts->getUTF8Width(chr);
 }
 

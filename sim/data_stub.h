@@ -55,4 +55,50 @@ static int calendarTotalEvents = 4;
 
 static String getStalenessMessage() { return String(""); }
 
+// ---- solar (shapes mirror main_screen.h) ----------------------------------
+const int STALE_THRESHOLD = 2;
+struct SolarData {
+  bool valid; int pvW, loadW, gridW, batteryW, batterySoc; bool stale; time_t updatedAt;
+};
+static SolarData solar = {true, 2600, 2400, 0, 200, 63, false, 0};
+static int solarFailCount = 0;
+
+#define SOLAR_HIST_MAX 192
+#define SOLAR_HIST_NONE INT16_MIN
+struct SolarHistory {
+  bool valid; char date[11]; int startMin, stepMin, count;
+  int16_t pv[SOLAR_HIST_MAX], load[SOLAR_HIST_MAX]; long pvWh, loadWh;
+};
+static SolarHistory solarHist = {};
+
+struct SimConfig { String solarApiUrl; };
+static SimConfig config = {"http://home-apis:3000/solar"};
+
+// A cloudy-then-sunny day up to SIM_NOW_MIN: morning kettle spike, clouds
+// around noon, an evening cooking peak.
+static void simFillHistory() {
+  SolarHistory& h = solarHist;
+  h.valid = true;
+  snprintf(h.date, sizeof(h.date), "%04d-%02d-%02d", wx.todayYear, wx.todayMonth, wx.todayDay);
+  h.startMin = 6 * 60;
+  h.stepMin = 5;
+  int now = SIM_NOW_MIN < 0 ? 22 * 60 : SIM_NOW_MIN;
+  h.count = (now - h.startMin) / h.stepMin;
+  if (h.count > SOLAR_HIST_MAX) h.count = SOLAR_HIST_MAX;
+  if (h.count < 0) h.count = 0;
+  for (int i = 0; i < h.count; i++) {
+    double t = (h.startMin + i * h.stepMin) / 60.0;
+    double sun = t > 7.5 && t < 17 ? sin((t - 7.5) / 9.5 * M_PI) : 0;
+    double cloud = (t > 10.5 && t < 12.5) ? 0.45 + 0.2 * sin(t * 9) : 1.0;
+    int pv = (int)(sun * cloud * 3200);
+    int load = 350 + (int)(120 * sin(t * 3));
+    if (t > 7 && t < 7.6) load += 1800;          // breakfast
+    if (t > 12 && t < 12.5) load += 1500;        // lunch
+    if (t > 18 && t < 19) load += 2200;          // dinner
+    h.pv[i] = (int16_t)((pv + 50) / 100 * 100);
+    h.load[i] = (int16_t)((load + 50) / 100 * 100);
+  }
+  if (h.count > 40) { h.pv[40] = SOLAR_HIST_NONE; h.load[40] = SOLAR_HIST_NONE; }  // a gap
+}
+
 #endif

@@ -145,9 +145,11 @@ void setup() {
   fetch_weather_data();
   fetch_weight_data(httpResponseCode);
   fetch_calendar_data();
-  #ifdef PANEL_579
   fetch_solar_data();
+  #ifdef PANEL_579
   fetch_useless_fact();
+  #else
+  fetch_solar_history();
   #endif
 
   display_main_screen(ImageBW, forceFullRefresh);
@@ -330,16 +332,20 @@ void loop() {
     needsRedraw = true;
   }
 
-  // Solar + useless fact fetch (5.7" panel only)
-  #ifdef PANEL_579
+  // Solar on both panels; the 4.2" also draws today's curve.
   unsigned long solarInterval = (solarFailCount > 0) ? RETRY_INTERVAL : SOLAR_INTERVAL;
   if (millis() - lastSolarFetch >= solarInterval) {
     Serial.println("Fetching solar data...");
     fetch_solar_data();
+    #ifndef PANEL_579
+    fetch_solar_history();
+    #endif
     lastSolarFetch = millis();
     needsRedraw = true;
   }
 
+  // Useless fact fetch (5.7" panel only)
+  #ifdef PANEL_579
   if (millis() - lastFactFetch >= FACT_INTERVAL) {
     Serial.println("Fetching useless fact...");
     fetch_useless_fact();
