@@ -12,9 +12,9 @@
 
 #include "solar_view.h"
 
-const int SOLAR_ICON = 36;                     // headline icon box, px
-const int SOLAR_HEAD_SIZE = EPD_FONT_LOGISOSO46;
-const int SOLAR_HEAD_H = 46;                   // logisoso46 digit height
+const int SOLAR_ICON = 29;                     // headline icon box, px
+const int SOLAR_HEAD_SIZE = EPD_FONT_LOGISOSO38;
+const int SOLAR_HEAD_H = 38;                   // logisoso38 digit height
 const int SOLAR_DETAIL_SIZE = EPD_FONT_HELV12;
 const int SOLAR_DETAIL_CAP = 12;               // helvR12 cap height
 
@@ -44,10 +44,10 @@ static void solarDrawSegs(const SolarSeg* segs, int n, int centerX, int y) {
 }
 
 // Draws the solar headline and detail line, centred between the temperature
-// labels and the stats row: headline glyphs ~137..183, detail caps ~194..206.
+// labels and the stats row: headline glyphs ~141..179, detail caps ~190..202.
 // `override` (non-empty) replaces the detail line, e.g. the staleness warning.
 static void drawSolarBlock(int centerX, const String& override) {
-  const int headBase = 183;
+  const int headBase = 179;
   const int headY = headBase - SOLAR_HEAD_SIZE;
   const int headMidY = headBase - SOLAR_HEAD_H / 2;
   const int detailY = headBase + 11 + SOLAR_DETAIL_CAP - SOLAR_DETAIL_SIZE;
@@ -73,7 +73,7 @@ static void drawSolarBlock(int centerX, const String& override) {
   String srcText = fromBattery ? String(solar.batterySoc) + "%" : fromGrid ? String("") : solarKw(solar.pvW);
   String loadText = solarKw(solar.loadW);
 
-  const int iconGap = 5, arrowGap = 11, arrowLen = 27;
+  const int iconGap = 4, arrowGap = 9, arrowLen = 22;
   int srcW = srcText.length() > 0 ? iconGap + EPD_GetUTF8TextWidth(srcText.c_str(), SOLAR_HEAD_SIZE) : 0;
   int loadW = iconGap + EPD_GetUTF8TextWidth(loadText.c_str(), SOLAR_HEAD_SIZE);
   int total = SOLAR_ICON + srcW + arrowGap + arrowLen + arrowGap + SOLAR_ICON + loadW;
@@ -87,7 +87,7 @@ static void drawSolarBlock(int centerX, const String& override) {
     x += srcW;
   }
   x += arrowGap;
-  solarBigArrow(x, headMidY, arrowLen, 10);
+  solarBigArrow(x, headMidY, arrowLen, 8);
   x += arrowLen + arrowGap;
   solarDrawIcon(SOLAR_ICON_HOUSE, x, iconY, 0, SOLAR_ICON);
   x += SOLAR_ICON;

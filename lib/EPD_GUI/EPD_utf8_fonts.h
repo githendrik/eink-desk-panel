@@ -14,8 +14,8 @@ static inline void EPD_SelectUTF8Font(U8G2_FOR_ADAFRUIT_GFX* f, uint16_t size1)
 {
   if (size1 == EPD_FONT_HELV12) {
     f->setFont(u8g2_font_helvR12_tf);      // 12pt Helvetica with Latin-1
-  } else if (size1 == EPD_FONT_LOGISOSO46) {
-    f->setFont(u8g2_font_logisoso46_tf);   // 46px Logisoso
+  } else if (size1 == EPD_FONT_LOGISOSO38) {
+    f->setFont(u8g2_font_logisoso38_tf);   // 38px Logisoso
   } else if (size1 <= 8) {
     f->setFont(u8g2_font_6x10_tf);         // 6x10 pixel font with Latin-1
   } else if (size1 <= 12) {

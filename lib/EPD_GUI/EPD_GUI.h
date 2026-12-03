@@ -32,7 +32,7 @@ void Paint_SetPixel(uint16_t Xpoint, uint16_t Ypoint, uint16_t Color);
 // Keep these off every size the layouts use (incl. computed ones, e.g. the
 // fact text's 18/20), or that text silently changes font.
 #define EPD_FONT_HELV12      21   // helvR12_tf
-#define EPD_FONT_LOGISOSO46  57   // logisoso46_tf
+#define EPD_FONT_LOGISOSO38  39   // logisoso38_tf
 void EPD_InitUTF8Fonts(uint16_t width, uint16_t height);  // Initialize UTF-8 font support
 void EPD_Full(uint8_t Color);
 void EPD_DrawLine(uint16_t Xstart, uint16_t Ystart, uint16_t Xend, uint16_t Yend, uint16_t Color);
